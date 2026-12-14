@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050508;
-      --bg-elevated: #0d0d12;
+      --bg: #0a0a0f;
+      --bg-elevated: #12121a;
       --fg: #f0f0f5;
-      --muted: #6b6b7a;
+      --muted: #9ca3af;
       --accent: #00d4aa;
       --accent-dim: #00d4aa33;
-      --card: #0f0f14;
-      --border: #1e1e28;
+      --card: #14141f;
+      --border: #2a2a3a;
       --glow: #00d4aa;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,30 +31,7 @@
       overflow-x: hidden;
       cursor: none;
     }
-    .cursor {
-      position: fixed;
-      width: 24px; height: 24px;
-      border: 2px solid var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: width 0.15s ease, height 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-      mix-blend-mode: difference;
-    }
-    .cursor-dot {
-      position: fixed;
-      width: 6px; height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.05s ease;
-    }
-    .cursor.hover { width: 48px; height: 48px; border-color: var(--accent); background: var(--accent-dim); }
-    .cursor.click { transform: translate(-50%, -50%) scale(0.8); }
-    @media (pointer: coarse) { .cursor, .cursor-dot { display: none; } body { cursor: auto; } }
+    @media (pointer: coarse) { body { cursor: auto; } }
     #canvas-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
     main { position: relative; z-index: 1; }
     section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -78,9 +55,6 @@
     @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
     /* About */
     #about { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
-    .about-image { position: relative; }
-    .about-glow { position: absolute; inset: -20px; background: radial-gradient(ellipse at center, var(--accent-dim) 0%, transparent 70%); border-radius: 50%; filter: blur(60px); opacity: 0.5; animation: pulse 4s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.1); } }
     .about-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden; }
     .about-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
     .about-text { font-size: 1.125rem; color: var(--muted); margin-bottom: 1.5rem; }
@@ -141,7 +115,6 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       .hero-scroll { animation: none; }
-      .about-glow { animation: none; }
     }
     /* Responsive */
     @media (max-width: 768px) {
@@ -154,8 +127,6 @@
   </style>
 </head>
 <body>
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
   <canvas id="canvas-bg"></canvas>
   <main>
     <section id="hero">
@@ -172,20 +143,6 @@
       </div>
     </section>
     <section id="about">
-      <div class="about-image">
-        <div class="about-glow" aria-hidden="true"></div>
-        <div class="about-card" style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center;">
-          <svg viewBox="0 0 100 100" width="120" height="120" style="stroke: var(--accent); opacity: 0.6;">
-            <circle cx="50" cy="50" r="40" fill="none" stroke-width="2" stroke-dasharray="251" stroke-dashoffset="251" style="animation: drawCircle 3s ease-out forwards;">
-              <animate attributeName="stroke-dashoffset" from="251" to="0" dur="3s" fill="freeze"/>
-            </circle>
-            <circle cx="50" cy="50" r="20" fill="none" stroke-width="1.5" stroke-dasharray="125" stroke-dashoffset="125" style="animation: drawCircle 2s ease-out 0.5s forwards;">
-              <animate attributeName="stroke-dashoffset" from="125" to="0" dur="2s" begin="0.5s" fill="freeze"/>
-            </circle>
-            <circle cx="50" cy="50" r="8" fill="var(--accent)" opacity="0.8"/>
-          </svg>
-        </div>
-      </div>
       <div>
         <h2 class="section-title">Hakkımda</h2>
         <p class="about-text"><strong>Teknoloji ve yazılım</strong> benim için sadece bir ilgi alanı değil, bir yaşam tarzı. Yeni araçları keşfetmek, kod yazmak ve fikirleri gerçekleştirmek beni heyecanlandırır.</p>
@@ -341,76 +298,47 @@
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 50;
-    // Particles
-    const particleCount = 3000;
+    // Particles - much more subtle
+    const particleCount = 600;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     const sizes = new Float32Array(particleCount);
     const velocities = new Float32Array(particleCount * 3);
-    const color1 = new THREE.Color(0x00d4aa);
-    const color2 = new THREE.Color(0x0066ff);
-    const color3 = new THREE.Color(0xff0066);
+    const baseColor = new THREE.Color(0x00d4aa);
     for (let i = 0; i < particleCount; i++) {
-      const radius = 15 + Math.random() * 35;
+      const radius = 20 + Math.random() * 40;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
       positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
       positions[i * 3 + 2] = radius * Math.cos(phi);
-      const colorChoice = Math.random();
-      let color;
-      if (colorChoice < 0.5) color = color1.clone().lerp(color2, Math.random());
-      else if (colorChoice < 0.8) color = color1.clone().lerp(color3, Math.random());
-      else color = color2.clone().lerp(color3, Math.random());
+      // Very subtle color variation - mostly dark teal
+      const color = baseColor.clone();
+      color.offsetHSL(0, 0, (Math.random() - 0.5) * 0.1);
+      color.multiplyScalar(0.3 + Math.random() * 0.2); // Darker colors
       colors[i * 3] = color.r;
       colors[i * 3 + 1] = color.g;
       colors[i * 3 + 2] = color.b;
-      sizes[i] = Math.random() * 2 + 0.5;
-      velocities[i * 3] = (Math.random() - 0.5) * 0.002;
-      velocities[i * 3 + 1] = (Math.random() - 0.5) * 0.002;
-      velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.002;
+      sizes[i] = Math.random() * 1.5 + 0.5;
+      velocities[i * 3] = (Math.random() - 0.5) * 0.0005;
+      velocities[i * 3 + 1] = (Math.random() - 0.5) * 0.0005;
+      velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.0005;
     }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
     const material = new THREE.PointsMaterial({
-      size: 1.5,
+      size: 1.2,
       vertexColors: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.25,
       sizeAttenuation: true,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       depthWrite: false
     });
     const particles = new THREE.Points(geometry, material);
     scene.add(particles);
-    // Connection lines (subtle)
-    const lineGeometry = new THREE.BufferGeometry();
-    const linePositions = [];
-    const maxDist = 25;
-    for (let i = 0; i < particleCount; i++) {
-      for (let j = i + 1; j < particleCount; j++) {
-        const dx = positions[i * 3] - positions[j * 3];
-        const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
-        const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
-        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (dist < maxDist && Math.random() < 0.02) {
-          linePositions.push(positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]);
-          linePositions.push(positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]);
-        }
-      }
-    }
-    lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-    const lineMaterial = new THREE.LineBasicMaterial({
-      color: 0x00d4aa,
-      transparent: true,
-      opacity: 0.08,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const lines = new THREE.LineSegments(lineGeometry, lineMaterial);
-    scene.add(lines);
     // Mouse interaction
     let mouseX = 0, mouseY = 0;
     let targetX = 0, targetY = 0;
@@ -426,7 +354,7 @@
     // Animation loop
     function animate() {
       requestAnimationFrame(animate);
-      // Particle movement
+      // Particle movement - very slow
       const posAttr = geometry.attributes.position;
       for (let i = 0; i < particleCount; i++) {
         posAttr.array[i * 3] += velocities[i * 3];
@@ -437,27 +365,25 @@
         const y = posAttr.array[i * 3 + 1];
         const z = posAttr.array[i * 3 + 2];
         const dist = Math.sqrt(x * x + y * y + z * z);
-        if (dist > 60) {
-          const scale = 55 / dist;
+        if (dist > 70) {
+          const scale = 65 / dist;
           posAttr.array[i * 3] *= scale;
           posAttr.array[i * 3 + 1] *= scale;
           posAttr.array[i * 3 + 2] *= scale;
         }
       }
       posAttr.needsUpdate = true;
-      // Slow rotation
-      particles.rotation.y += 0.00015;
-      particles.rotation.x += 0.00008;
-      lines.rotation.y += 0.00015;
-      lines.rotation.x += 0.00008;
-      // Camera follows mouse slightly
-      targetX = mouseX * 8;
-      targetY = mouseY * 8;
-      camera.position.x += (targetX - camera.position.x) * 0.05;
-      camera.position.y += (targetY - camera.position.y) * 0.05;
+      // Very slow rotation
+      particles.rotation.y += 0.00003;
+      particles.rotation.x += 0.000015;
+      // Camera follows mouse very slightly
+      targetX = mouseX * 3;
+      targetY = mouseY * 3;
+      camera.position.x += (targetX - camera.position.x) * 0.02;
+      camera.position.y += (targetY - camera.position.y) * 0.02;
       camera.lookAt(0, 0, 0);
-      // Scroll parallax for camera
-      camera.position.z = 50 + scrollY * 0.01;
+      // Scroll parallax for camera - reduced
+      camera.position.z = 50 + scrollY * 0.005;
       renderer.render(scene, camera);
     }
     animate();
@@ -467,31 +393,6 @@
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    });
-    // ============ Custom Cursor ============
-    const cursor = document.getElementById('cursor');
-    const cursorDot = document.getElementById('cursorDot');
-    let cursorX = 0, cursorY = 0;
-    let dotX = 0, dotY = 0;
-    document.addEventListener('mousemove', (e) => {
-      cursorX = e.clientX;
-      cursorY = e.clientY;
-    });
-    function animateCursor() {
-      dotX += (cursorX - dotX) * 0.3;
-      dotY += (cursorY - dotY) * 0.3;
-      cursorDot.style.transform = `translate(${dotX - 3}px, ${dotY - 3}px)`;
-      cursor.style.transform = `translate(${cursorX - 12}px, ${cursorY - 12}px)`;
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-    // Cursor hover states
-    const hoverElements = document.querySelectorAll('a, button, .project-card, .skill-card, .tag, .contact-link, .btn');
-    hoverElements.forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-      el.addEventListener('mousedown', () => cursor.classList.add('click'));
-      el.addEventListener('mouseup', () => cursor.classList.remove('click'));
     });
     // ============ Scroll Reveal ============
     const observer = new IntersectionObserver((entries) => {
