@@ -96,16 +96,10 @@
     #contact { text-align: center; }
     .contact-content { max-width: 600px; margin: 0 auto; }
     .contact-desc { color: var(--muted); font-size: 1.125rem; margin-bottom: 2.5rem; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 3rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
     .contact-link { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: var(--fg); text-decoration: none; font-weight: 500; transition: all 0.3s ease; }
     .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--accent-dim); }
     .contact-link svg { width: 20px; height: 20px; stroke: var(--accent); }
-    .contact-form { display: grid; gap: 1rem; text-align: left; }
-    .form-group { display: grid; gap: 0.5rem; }
-    .form-group label { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-    .form-group input, .form-group textarea { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; color: var(--fg); font-family: inherit; font-size: 1rem; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
-    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-    .form-group textarea { min-height: 120px; resize: vertical; }
     /* Footer */
     footer { padding: 3rem 2rem; text-align: center; border-top: 1px solid var(--border); }
     .footer-content { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
@@ -256,27 +250,12 @@
             <span>Telegram Bot</span>
           </a>
         </div>
-        <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST" netlify>
-          <div class="form-group">
-            <label for="name">İsim</label>
-            <input type="text" id="name" name="name" placeholder="Adınız" required>
-          </div>
-          <div class="form-group">
-            <label for="email">E-posta</label>
-            <input type="email" id="email" name="email" placeholder="email@ornek.com" required>
-          </div>
-          <div class="form-group">
-            <label for="message">Mesaj</label>
-            <textarea id="message" name="message" placeholder="Ne yazmak istiyorsunuz?" required></textarea>
-          </div>
-          <button type="submit" class="btn" style="width: fit-content; margin-top: 0.5rem;">Gönder</button>
-        </form>
       </div>
     </section>
   </main>
   <footer>
     <div class="footer-content">
-      <p class="footer-text">Hamza ile kodlandı ❤️ — Three.js + Vanilla JS</p>
+      <p class="footer-text">Hamza ile kodlandı ❤️ — Vanilla JS + CSS</p>
       <div class="footer-links">
         <a href="https://github.com/hamza" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:hamzathunder321@gmail.com">E-posta</a>
