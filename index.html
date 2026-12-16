@@ -120,49 +120,64 @@
       .hero-cta { flex-direction: column; align-items: center; }
       .btn { width: 100%; max-width: 280px; justify-content: center; }
     }
+
+    /* Dil seçimi overlay */
+    .lang-hidden { display: none !important; }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
   </style>
 </head>
 <body>
 
+  <!-- Dil seçimi overlay -->
+  <div id="lang-overlay" style="position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;text-align:center;">
+    <h2 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:1rem;">Dil seçin / Choose language / Выберите язык</h2>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+      <button class="lang-btn" data-lang="tr" style="padding:1rem 2rem;background:var(--card);border:1px solid var(--border);color:var(--fg);border-radius:8px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;">Türkçe</button>
+      <button class="lang-btn" data-lang="en" style="padding:1rem 2rem;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;">English</button>
+      <button class="lang-btn" data-lang="ru" style="padding:1rem 2rem;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;">Русский</button>
+    </div>
+    <p style="font-size:0.875rem;color:var(--muted);margin-top:1rem;">Bu ayar hatırlanacak.</p>
+  </div>
+
   <main>
     <section id="hero">
-      <p class="hero-greeting">Merhaba, ben</p>
+      <p class="hero-greeting" data-i18n="hero.greeting">Merhaba, ben</p>
       <h1 class="hero-name">Hamza</h1>
-      <p class="hero-tagline">Teknolojiye ilgi duyan, yazılımla uğraşan, <span style="color: var(--accent);">HBOT Drive</span> yapımcısı.</p>
+      <p class="hero-tagline" data-i18n="hero.tagline">Teknolojiye ilgi duyan, yazılımla uğraşan, <span style="color: var(--accent);">HBOT Drive</span> yapımcısı.</p>
       <div class="hero-cta">
-        <a href="#projects" class="btn">Projeler</a>
-        <a href="#contact" class="btn" style="border-color: var(--border); color: var(--muted);">İletişim</a>
+        <a href="#projects" class="btn" data-i18n="hero.cta.projects">Projeler</a>
+        <a href="#contact" class="btn" style="border-color: var(--border); color: var(--muted);" data-i18n="hero.cta.contact">İletişim</a>
       </div>
       <div class="hero-scroll" aria-hidden="true">
-        <span>Aşağı kaydır</span>
+        <span data-i18n="hero.scroll">Aşağı kaydır</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
       </div>
     </section>
     <section id="about">
       <div>
-        <h2 class="section-title">Hakkımda</h2>
-        <p class="about-text"><strong>Teknoloji ve yazılım</strong> benim için sadece bir ilgi alanı değil, bir yaşam tarzı. Yeni araçları keşfetmek, kod yazmak ve fikirleri gerçekleştirmek beni heyecanlandırır.</p>
-        <p class="about-text">Şu anda <strong>HBOT Drive</strong> adlı "rahatlatıcı sürüş deneyimi" odaklı bir 3D web oyununu (beta aşamasında) geliştiriyorum. Three.js ile tarayıcıda çalışan, Japonya temalı bir dünya yaratıyorum.</p>
-        <p class="about-text">Ayrıca <strong>@Rigminut_bot</strong> Telegram botunu da kodluyorum — OpenCode entegrasyonlu, supervisor ile otomatik yeniden başlatma ve nabız sistemiyle.</p>
+        <h2 class="section-title" data-i18n="about.title">Hakkımda</h2>
+        <p class="about-text" data-i18n="about.p1"><strong>Teknoloji ve yazılım</strong> benim için sadece bir ilgi alanı değil, bir yaşam tarzı. Yeni araçları keşfetmek, kod yazmak ve fikirleri gerçekleştirmek beni heyecanlandırır.</p>
+        <p class="about-text" data-i18n="about.p2">Şu anda <strong>HBOT Drive</strong> adlı "rahatlatıcı sürüş deneyimi" odaklı bir 3D web oyununu (beta aşamasında) geliştiriyorum. Three.js ile tarayıcıda çalışan, Japonya temalı bir dünya yaratıyorum.</p>
+        <p class="about-text" data-i18n="about.p3">Ayrıca <strong>@Rigminut_bot</strong> Telegram botunu da kodluyorum — OpenCode entegrasyonlu, supervisor ile otomatik yeniden başlatma ve nabız sistemiyle.</p>
         <div class="about-tags">
-          <span class="tag">JavaScript / TypeScript</span>
-          <span class="tag">Three.js / WebGL</span>
-          <span class="tag">Python</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">Linux / Termux</span>
-          <span class="tag">Git / GitHub</span>
+          <span class="tag" data-i18n="tags.jsts">JavaScript / TypeScript</span>
+          <span class="tag" data-i18n="tags.three">Three.js / WebGL</span>
+          <span class="tag" data-i18n="tags.python">Python</span>
+          <span class="tag" data-i18n="tags.node">Node.js</span>
+          <span class="tag" data-i18n="tags.linux">Linux / Termux</span>
+          <span class="tag" data-i18n="tags.git">Git / GitHub</span>
         </div>
       </div>
     </section>
     <section id="projects">
-      <h2 class="section-title">Projeler</h2>
+      <h2 class="section-title" data-i18n="projects.title">Projeler</h2>
       <div class="projects-grid">
         <article class="project-card">
           <div class="project-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
           </div>
           <h3 class="project-title">HBOT Drive</h3>
-          <p class="project-desc">Japonya temalı, "rahatlatıcı sürüş" odaklı 3D web oyunu. Three.js ile tarayıcıda çalışıyor, mobil uyumlu. Beta aşamasında — APK paketleme ve GitHub Pages deploy hedefleriyle.</p>
+          <p class="project-desc" data-i18n="projects.hbot.desc">Japonya temalı, "rahatlatıcı sürüş" odaklı 3D web oyunu. Three.js ile tarayıcıda çalışıyor, mobil uyumlu. Beta aşamasında — APK paketleme ve GitHub Pages deploy hedefleriyle.</p>
           <div class="project-tech">
             <span class="tech">Three.js</span>
             <span class="tech">WebGL</span>
@@ -170,8 +185,8 @@
             <span class="tech">HTML5</span>
           </div>
           <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-            <a href="https://github.com/hamzaishere1/hbot-drive" class="project-link" target="_blank" rel="noopener">GitHub'ta gör <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-            <span style="color: #ff4444; font-size: 0.875rem; font-weight: 500;">(Halen GitHub'da değil. yakında 👀)</span>
+            <a href="https://github.com/hamzaishere1/hbot-drive" class="project-link" target="_blank" rel="noopener" data-i18n="projects.hbot.link">GitHub'ta gör <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            <span style="color: #ff4444; font-size: 0.875rem; font-weight: 500;" data-i18n="projects.hbot.note">(Halen GitHub'da değil. yakında 👀)</span>
           </div>
         </article>
         <article class="project-card">
@@ -179,75 +194,75 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </div>
           <h3 class="project-title">@Rigminut_bot</h3>
-          <p class="project-desc">Telegram üzerinden OpenCode entegrasyonlu bot. Supervisor ile süreç yönetimi, nabız/heartbeat sistemi, otomatik yeniden başlatma ve günlük raporlama özellikleri.</p>
+          <p class="project-desc" data-i18n="projects.bot.desc">Telegram üzerinden OpenCode entegrasyonlu bot. Supervisor ile süreç yönetimi, nabız/heartbeat sistemi, otomatik yeniden başlatma ve günlük raporlama özellikleri.</p>
           <div class="project-tech">
             <span class="tech">Python</span>
             <span class="tech">python-telegram-bot</span>
             <span class="tech">Supervisor</span>
             <span class="tech">OpenCode</span>
           </div>
-          <a href="https://t.me/Rigminut_bot" class="project-link" target="_blank" rel="noopener">Botu dene <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="https://t.me/Rigminut_bot" class="project-link" target="_blank" rel="noopener" data-i18n="projects.bot.link">Botu dene <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
         <article class="project-card">
           <div class="project-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           </div>
-          <h3 class="project-title">Kişisel Portfolyo (Bu Site)</h3>
-          <p class="project-desc">Three.js parçacık arka planı, özel imleç, scroll animasyonları ve koyu tema ile modern, performans odaklı kişisel web sayfası. GitHub Pages ile ücretsiz host ediliyor.</p>
+          <h3 class="project-title" data-i18n="projects.portfolio.title">Kişisel Portfolyo (Bu Site)</h3>
+          <p class="project-desc" data-i18n="projects.portfolio.desc">Three.js parçacık arka planı, özel imleç, scroll animasyonları ve koyu tema ile modern, performans odaklı kişisel web sayfası. GitHub Pages ile ücretsiz host ediliyor.</p>
           <div class="project-tech">
             <span class="tech">Vanilla JS</span>
             <span class="tech">CSS Animations</span>
             <span class="tech">GitHub Pages</span>
           </div>
-           <a href="https://github.com/hamzaishere1/hamza-portfolio" class="project-link" target="_blank" rel="noopener">Kaynak kod <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+           <a href="https://github.com/hamzaishere1/hamza-portfolio" class="project-link" target="_blank" rel="noopener" data-i18n="projects.portfolio.link">Kaynak kod <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </article>
       </div>
     </section>
     <section id="skills">
-      <h2 class="section-title">İlgi Alanları & Yetenekler</h2>
+      <h2 class="section-title" data-i18n="skills.title">İlgi Alanları & Yetenekler</h2>
       <div class="skills-grid">
         <div class="skill-card">
           <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <div class="skill-name">3D Grafikler</div>
+          <div class="skill-name" data-i18n="skills.skill3d">3D Grafikler</div>
         </div>
         <div class="skill-card">
           <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          <div class="skill-name">Web Teknolojileri</div>
+          <div class="skill-name" data-i18n="skills.skillweb">Web Teknolojileri</div>
         </div>
         <div class="skill-card">
           <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          <div class="skill-name">Mobil Geliştirme</div>
+          <div class="skill-name" data-i18n="skills.skillmobile">Mobil Geliştirme</div>
         </div>
         <div class="skill-card">
           <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          <div class="skill-name">Oyun Geliştirme</div>
+          <div class="skill-name" data-i18n="skills.skillgame">Oyun Geliştirme</div>
         </div>
         <div class="skill-card">
           <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <div class="skill-name">Güvenlik & Privacy</div>
+          <div class="skill-name" data-i18n="skills.skillsec">Güvenlik & Privacy</div>
         </div>
         <div class="skill-card">
           <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <div class="skill-name">Topluluk & Mentorluk</div>
+          <div class="skill-name" data-i18n="skills.skillcomm">Topluluk & Mentorluk</div>
         </div>
       </div>
     </section>
     <section id="contact">
-      <h2 class="section-title">İletişim</h2>
+      <h2 class="section-title" data-i18n="contact.title">İletişim</h2>
       <div class="contact-content">
-        <p class="contact-desc">Proje fikriniz var mı? Soru sormak mı istiyorsunuz? Veya sadece merhaba demek mi? Aşağıdan ulaşabilirsiniz.</p>
+        <p class="contact-desc" data-i18n="contact.desc">Proje fikriniz var mı? Soru sormak mı istiyorsunuz? Veya sadece merhaba demek mi? Aşağıdan ulaşabilirsiniz.</p>
         <div class="contact-links">
           <a href="mailto:hmzaishere@proton.me" class="contact-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>E-posta</span>
+            <span data-i18n="contact.email">E-posta</span>
           </a>
            <a href="https://github.com/hamzaishere1" class="contact-link" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            <span>GitHub</span>
+            <span data-i18n="contact.github">GitHub</span>
           </a>
           <a href="https://t.me/Rigminut_bot" class="contact-link" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>Telegram Bot</span>
+            <span data-i18n="contact.bot">Telegram Bot</span>
           </a>
         </div>
       </div>
@@ -255,11 +270,11 @@
   </main>
   <footer>
     <div class="footer-content">
-      <p class="footer-text">Hamza ile kodlandı ❤️ — Vanilla JS + CSS</p>
+      <p class="footer-text" data-i18n="footer.text">Hamza ile kodlandı ❤️ — Vanilla JS + CSS</p>
       <div class="footer-links">
-        <a href="https://github.com/hamzaishere1" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:hmzaishere@proton.me">E-posta</a>
-        <a href="https://t.me/Rigminut_bot" target="_blank" rel="noopener">Bot</a>
+        <a href="https://github.com/hamzaishere1" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a>
+        <a href="mailto:hmzaishere@proton.me" data-i18n="footer.email">E-posta</a>
+        <a href="https://t.me/Rigminut_bot" target="_blank" rel="noopener" data-i18n="footer.bot">Bot</a>
       </div>
     </div>
   </footer>
@@ -294,6 +309,187 @@
         hero.style.opacity = 1 - scrolled / (window.innerHeight * 1.2);
       }
     });
+
+    // ============ Dil seçimi ============
+    const translations = {
+      tr: {
+        "hero.greeting": "Merhaba, ben",
+        "hero.tagline": "Teknolojiye ilgi duyan, yazılımla uğraşan, <span style=\"color: var(--accent);\">HBOT Drive</span> yapımcısı.",
+        "hero.cta.projects": "Projeler",
+        "hero.cta.contact": "İletişim",
+        "hero.scroll": "Aşağı kaydır",
+        "about.title": "Hakkımda",
+        "about.p1": "<strong>Teknoloji ve yazılım</strong> benim için sadece bir ilgi alanı değil, bir yaşam tarzı. Yeni araçları keşfetmek, kod yazmak ve fikirleri gerçekleştirmek beni heyecanlandırır.",
+        "about.p2": "Şu anda <strong>HBOT Drive</strong> adlı \"rahatlatıcı sürüş deneyimi\" odaklı bir 3D web oyununu (beta aşamasında) geliştiriyorum. Three.js ile tarayıcıda çalışan, Japonya temalı bir dünya yaratıyorum.",
+        "about.p3": "Ayrıca <strong>@Rigminut_bot</strong> Telegram botunu da kodluyorum — OpenCode entegrasyonlu, supervisor ile otomatik yeniden başlatma ve nabız sistemiyle.",
+        "tags.jsts": "JavaScript / TypeScript",
+        "tags.three": "Three.js / WebGL",
+        "tags.python": "Python",
+        "tags.node": "Node.js",
+        "tags.linux": "Linux / Termux",
+        "tags.git": "Git / GitHub",
+        "projects.title": "Projeler",
+        "projects.hbot.desc": "Japonya temalı, \"rahatlatıcı sürüş\" odaklı 3D web oyunu. Three.js ile tarayıcıda çalışıyor, mobil uyumlu. Beta aşamasında — APK paketleme ve GitHub Pages deploy hedefleriyle.",
+        "projects.hbot.link": "GitHub'ta gör",
+        "projects.hbot.note": "(Halen GitHub'da değil. yakında 👀)",
+        "projects.bot.desc": "Telegram üzerinden OpenCode entegrasyonlu bot. Supervisor ile süreç yönetimi, nabız/heartbeat sistemi, otomatik yeniden başlatma ve günlük raporlama özellikleri.",
+        "projects.bot.link": "Botu dene",
+        "projects.portfolio.title": "Kişisel Portfolyo (Bu Site)",
+        "projects.portfolio.desc": "Three.js parçacık arka planı, özel imleç, scroll animasyonları ve koyu tema ile modern, performans odaklı kişisel web sayfası. GitHub Pages ile ücretsiz host ediliyor.",
+        "projects.portfolio.link": "Kaynak kod",
+        "skills.title": "İlgi Alanları & Yetenekler",
+        "skills.skill3d": "3D Grafikler",
+        "skills.skillweb": "Web Teknolojileri",
+        "skills.skillmobile": "Mobil Geliştirme",
+        "skills.skillgame": "Oyun Geliştirme",
+        "skills.skillsec": "Güvenlik & Privacy",
+        "skills.skillcomm": "Topluluk & Mentorluk",
+        "contact.title": "İletişim",
+        "contact.desc": "Proje fikriniz var mı? Soru sormak mı istiyorsunuz? Veya sadece merhaba demek mi? Aşağıdan ulaşabilirsiniz.",
+        "contact.email": "E-posta",
+        "contact.github": "GitHub",
+        "contact.bot": "Telegram Bot",
+        "footer.text": "Hamza ile kodlandı ❤️ — Vanilla JS + CSS",
+        "footer.github": "GitHub",
+        "footer.email": "E-posta",
+        "footer.bot": "Bot"
+      },
+      en: {
+        "hero.greeting": "Hello, I'm",
+        "hero.tagline": "Technology enthusiast and software developer, <span style=\"color: var(--accent);\">HBOT Drive</span> creator.",
+        "hero.cta.projects": "Projects",
+        "hero.cta.contact": "Contact",
+        "hero.scroll": "Scroll down",
+        "about.title": "About Me",
+        "about.p1": "<strong>Technology and software</strong> are not just an interest for me, but a lifestyle. Exploring new tools, writing code, and bringing ideas to life excites me.",
+        "about.p2": "I'm currently developing <strong>HBOT Drive</strong>, a <strong>\"relaxing driving experience\"</strong>-focused 3D web game (in beta). It runs in the browser with Three.js, featuring a Japan-themed world.",
+        "about.p3": "I also code the <strong>@Rigminut_bot</strong> Telegram bot — OpenCode integration, supervisor with auto-restart and heartbeat system.",
+        "tags.jsts": "JavaScript / TypeScript",
+        "tags.three": "Three.js / WebGL",
+        "tags.python": "Python",
+        "tags.node": "Node.js",
+        "tags.linux": "Linux / Termux",
+        "tags.git": "Git / GitHub",
+        "projects.title": "Projects",
+        "projects.hbot.desc": "Japan-themed, \"relaxing driving\"-focused 3D web game. Runs in the browser with Three.js, mobile-friendly. Beta phase — APK packaging and GitHub Pages deployment goals.",
+        "projects.hbot.link": "View on GitHub",
+        "projects.hbot.note": "(Not on GitHub yet. Coming soon 👀)",
+        "projects.bot.desc": "OpenCode-integrated Telegram bot. Supervisor with process management, heartbeat/heartbeat system, auto-restart, and daily reporting.",
+        "projects.bot.link": "Try Bot",
+        "projects.portfolio.title": "Personal Portfolio (This Site)",
+        "projects.portfolio.desc": "Modern, performance-focused personal website with Three.js particle background, custom cursor, scroll animations, and dark theme. Hosted free on GitHub Pages.",
+        "projects.portfolio.link": "Source Code",
+        "skills.title": "Interests & Skills",
+        "skills.skill3d": "3D Graphics",
+        "skills.skillweb": "Web Technologies",
+        "skills.skillmobile": "Mobile Development",
+        "skills.skillgame": "Game Development",
+        "skills.skillsec": "Security & Privacy",
+        "skills.skillcomm": "Community & Mentoring",
+        "contact.title": "Contact",
+        "contact.desc": "Have a project idea? Want to ask something? Or just say hello? You can reach me below.",
+        "contact.email": "Email",
+        "contact.github": "GitHub",
+        "contact.bot": "Telegram Bot",
+        "footer.text": "Coded by Hamza ❤️ — Vanilla JS + CSS",
+        "footer.github": "GitHub",
+        "footer.email": "Email",
+        "footer.bot": "Bot"
+      },
+      ru: {
+        "hero.greeting": "Привет, я",
+        "hero.tagline": "Увлекаюсь технологиями и программным обеспечением, создатель <span style=\"color: var(--accent);\">HBOT Drive</span>.",
+        "hero.cta.projects": "Проекты",
+        "hero.cta.contact": "Контакты",
+        "hero.scroll": "Прокрутить вниз",
+        "about.title": "Обо мне",
+        "about.p1": "<strong>Технологии и программное обеспечение</strong> — для меня не просто интерес, а образ жизни. Исследовать новые инструменты, писать код и воплощать идеи в жизнь меня вдохновляет.",
+        "about.p2": "Я разрабатываю <strong>HBOT Drive</strong> — 3D-игру в браузере, ориентированную на \"расслабляющее вождение\" (бета-версия). Работает через Three.js, мир в японском стиле.",
+        "about.p3": "Я также кодирую Telegram-бота <strong>@Rigminut_bot</strong> — интеграция с OpenCode, супервизор с автоперезапуском и системой пульса.",
+        "tags.jsts": "JavaScript / TypeScript",
+        "tags.three": "Three.js / WebGL",
+        "tags.python": "Python",
+        "tags.node": "Node.js",
+        "tags.linux": "Linux / Termux",
+        "tags.git": "Git / GitHub",
+        "projects.title": "Проекты",
+        "projects.hbot.desc": "3D-веб-игра на японскую тематику, ориентированная на \"расслабляющее вождение\". Работает в браузере с Three.js, мобильная версия. Бета-фаза — цель пакетирования APK и деплоя на GitHub Pages.",
+        "projects.hbot.link": "Посмотреть на GitHub",
+        "projects.hbot.note": "(Пока нет на GitHub. Скоро 👀)",
+        "projects.bot.desc": "Telegram-бот с интеграцией OpenCode. Супервизор с управлением процессами, системой пульса, автоперезапуском и ежедневными отчетами.",
+        "projects.bot.link": "Попробовать бота",
+        "projects.portfolio.title": "Личное портфолио (Этот сайт)",
+        "projects.portfolio.desc": "Современный, ориентированный на производительность личный сайт с частичным фоном Three.js, кастомным курсором, анимациями прокрутки и темной темой. Бесплатный хостинг на GitHub Pages.",
+        "projects.portfolio.link": "Исходный код",
+        "skills.title": "Интересы и навыки",
+        "skills.skill3d": "3D-графика",
+        "skills.skillweb": "Веб-технологии",
+        "skills.skillmobile": "Мобильная разработка",
+        "skills.skillgame": "Разработка игр",
+        "skills.skillsec": "Безопасность и конфиденциальность",
+        "skills.skillcomm": "Сообщество и менторство",
+        "contact.title": "Контакты",
+        "contact.desc": "Есть идея проекта? Хотите задать вопрос? Или просто поздороваться? Свяжитесь со мной ниже.",
+        "contact.email": "Email",
+        "contact.github": "GitHub",
+        "contact.bot": "Telegram Bot",
+        "footer.text": "Написано Hamza ❤️ — Vanilla JS + CSS",
+        "footer.github": "GitHub",
+        "footer.email": "Email",
+        "footer.bot": "Bot"
+      }
+    };
+
+    const overlay = document.getElementById('lang-overlay');
+    let currentLang = localStorage.getItem('hamza_lang') || 'tr';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('hamza_lang', lang);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      // Aktif butonu vurgula
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.getAttribute('data-lang') === lang) {
+          btn.style.background = 'var(--accent)';
+          btn.style.color = 'var(--bg)';
+          btn.style.borderColor = 'var(--accent)';
+        } else {
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }
+      });
+
+      if (lang !== 'tr' || !localStorage.getItem('hamza_lang')) {
+        // İlk kez veya dil değiştiyse overlay'i kapat
+        setTimeout(() => {
+          overlay.style.opacity = '0';
+          setTimeout(() => overlay.classList.add('lang-hidden'), 400);
+        }, 800);
+      }
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // İlk yükleme: eğer kayıtlı dil yoksa overlay'i göster, kayıtlıysa direkt uygula
+    if (!localStorage.getItem('hamza_lang')) {
+      overlay.style.display = 'flex';
+    } else {
+      overlay.classList.add('lang-hidden');
+      applyLanguage(currentLang);
+    }
   </script>
 </body>
 </html>
